@@ -37,7 +37,7 @@
      --------------------------------------------------------- */
   function runIntro() {
     var hero = $('.hero');
-    if (reduce || STATIC) { root.classList.add('no-intro', 's-h1done'); hero.classList.add('drawn'); $$('.hero .fl').forEach(function (f) { f.classList.add('show'); }); return; }
+    if (reduce || STATIC || root.classList.contains('no-intro')) { root.classList.add('no-intro', 's-h1done'); hero.classList.add('drawn'); $$('.hero .fl').forEach(function (f) { f.classList.add('show'); }); return; }
     var at = function (ms, fn) { setTimeout(fn, ms); };
     var add = function (c) { return function () { root.classList.add(c); }; };
     at(150, add('intro-on'));                 // gold outlines draw "SPACES", letters in random order
